@@ -66,11 +66,18 @@
   <symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 5 10 4.5 10 9s-10 4-10 9M17 3c0 5-10 4.5-10 9s10 4 10 9M8.5 6.5h7M8.5 17.5h7"/></symbol>
   <symbol id="i-bird" viewBox="0 0 24 24"><path d="M3.5 13c2.6.4 4.5-.6 6-2.7 1.4-2.3 3.4-3.8 5.9-3.8 2 0 3.5 1.2 4 3l1.6.6-1.6.8c0 4.8-3.8 8.6-8.8 8.6-3.4 0-5.9-2.2-7.1-6.5z"/><circle cx="16.4" cy="9.4" r=".8" fill="currentColor"/></symbol>
   <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 .6.1 1.2.3 1.8A4 4 0 0 0 8 18h8a4 4 0 0 0 1.7-7.2c.2-.6.3-1.2.3-1.8a6 6 0 0 0-6-6z"/><path d="M12 21v-7M12 16l-2.5-2M12 14.5l2.5-2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L13.5 9.5v-6"/></symbol>
 </svg>
 <div class="grid-bg" aria-hidden="true"><i class="grid-bg__b"></i><i class="grid-bg__a"></i></div>
 <canvas class="eb-bg" aria-hidden="true"></canvas>
 
 <header class="bar">
+  <a class="brand" href="index.html" aria-label="Apporatory home"><span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-mark"/></svg></span><span class="brand__name" aria-hidden="true">Apporatory</span></a>
   <nav class="bar__tools" aria-label="Settings and account">
     <button type="button" class="tool tool--icon pause-icons" data-motion-pause aria-pressed="false" aria-label="Pause motion">
       <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
@@ -201,10 +208,10 @@
   <section class="hero" data-sc-act="pin" data-sc-span="1.3" aria-labelledby="hero-title">
     <div class="hero__stage" data-sc-stage data-sc-verify-state="">
       <div class="hero__inner">
-        <div class="hero__copy panel">
+        <div class="hero__copy panel panel--glass">
           <h1 class="wordmark" id="hero-title"><span class="visually-hidden">Apporatory</span><span class="wordmark__letters" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">p</span><span style="--i:2">p</span><span style="--i:3">o</span><span style="--i:4">r</span><span style="--i:5">a</span><span style="--i:6">t</span><span style="--i:7">o</span><span style="--i:8">r</span><span style="--i:9">y</span></span></h1>
           <p class="hero__tagline">Your maths and science lab, from Grade 1 to college.</p>
-          <p class="hero__cta"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="actions hero__cta"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="#topics">See a topic page</a></p>
         </div>
         <div class="hero__plane" aria-hidden="true">
           <div class="hero__morph"><canvas class="morph" width="600" height="600"></canvas></div>
@@ -217,31 +224,185 @@
     </div>
   </section>
 
-  <section class="sc-section about" data-sc-act="flow" aria-labelledby="about-title">
+  <section class="sc-section stats" data-sc-act="flow" aria-labelledby="stats-title">
     <div class="sc-wrap">
-      <div class="panel">
-        <h2 class="section-title" id="about-title">What is Apporatory?</h2>
-        <p class="statement" data-sc-cue="0.08" data-sc-kinetic="lines">Apporatory is a place to explore maths and science, from your very first sums to college-level ideas.</p>
+      <div class="panel stats__panel">
+        <h2 class="section-title" id="stats-title">Apporatory in numbers</h2>
+        <ul class="stats__list">
+          <li class="stat">
+            <strong class="stat__num">14</strong>
+            <span class="stat__label">levels, from Grade 1 to College 2</span>
+            <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="levels__college"></i><i class="levels__college"></i></span>
+          </li>
+          <li class="stat">
+            <strong class="stat__num">4</strong>
+            <span class="stat__label">subjects: Maths, Physics, Chemistry and Biology</span>
+            <span class="subjects" aria-hidden="true"><b data-subject="maths">M</b><b data-subject="physics">P</b><b data-subject="chemistry">C</b><b data-subject="biology">B</b></span>
+          </li>
+          <li class="stat">
+            <strong class="stat__num">3</strong>
+            <span class="stat__label">parts to every topic: tutorial, practice and a challenge</span>
+            <span class="parts" aria-hidden="true"><i>Tutorial</i><i>Practice</i><i>Challenge</i></span>
+          </li>
+          <li class="stat">
+            <strong class="stat__num">300</strong>
+            <span class="stat__label">students per class, each with a ready-made login</span>
+            <span class="login-mini" aria-hidden="true"><span>Username</span><b>BraveComet</b><span>Password</span><b>Cedar42</b></span>
+          </li>
+        </ul>
+        <p class="stats__note">From Apporatory’s plan. The app is still being built, and the two college levels are proposed.</p>
       </div>
     </div>
   </section>
 
-  <section class="sc-section helps" data-sc-act="flow" aria-labelledby="helps-title">
-    <div class="sc-wrap">
-      <div class="panel" data-sc-reveal="up" data-sc-reveal-at="0.04 0.34">
-        <h2 class="section-title" id="helps-title">How it helps</h2>
-        <div class="helps__pair">
-          <p class="helps__line"><svg class="icon" aria-hidden="true"><use href="#i-learner"/></svg><span>Anyone can learn at their own level, at school or at home.</span></p>
-          <p class="helps__line"><svg class="icon" aria-hidden="true"><use href="#i-class"/></svg><span>Teachers set up a whole class in minutes and find the right topic for every lesson.</span></p>
+  <section class="sc-section block" id="topics" data-sc-act="flow" aria-labelledby="topics-title">
+    <div class="sc-wrap block__inner">
+      <div class="panel block__copy">
+        <p class="section-title">What is Apporatory?</p>
+        <h2 class="block__title" id="topics-title">Every topic in three parts</h2>
+        <p class="block__line">Apporatory is a place to explore maths and science, from your very first sums to college-level ideas. Each topic has a short tutorial, practice questions and a challenge.</p>
+        <p class="actions"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="#challenge">See a challenge</a></p>
+      </div>
+      <figure class="shot">
+        <div class="app" aria-hidden="true">
+          <div class="app__bar"><span class="app__mark"><svg class="icon"><use href="#i-mark"/></svg></span><span class="app__crumbs">Maths › Geometry &amp; Measurement › Grade 6</span><span class="app__tag">Design preview</span></div>
+          <div class="app__body topic">
+            <ol class="steps">
+              <li class="is-done"><svg class="icon"><use href="#i-check"/></svg>Tutorial</li>
+              <li class="is-now"><b>2</b>Practice <em>4 of 8</em></li>
+              <li><b>3</b>Challenge</li>
+            </ol>
+            <div class="topic__main">
+              <p class="chips"><span class="chip" data-subject="maths">Maths</span><span class="chip">Grade 6</span></p>
+              <h3 class="app__h">Area of a triangle</h3>
+              <p class="app__p">A triangle is half a rectangle.</p>
+              <div class="topic__lesson">
+                <div class="formula" data-subject="maths"><span class="formula__label">Key formula</span><span class="formula__text">Area = ½ × base × height</span></div>
+                <svg class="diagram" viewBox="0 0 166 104"><rect class="diagram__rect" x="8" y="6" width="140" height="80"/><path class="diagram__half" d="M8 86L148 86L148 6Z"/><path class="diagram__cut" d="M8 86L148 6"/><text x="78" y="100" text-anchor="middle">base 8 cm</text><text x="153" y="46" text-anchor="middle" transform="rotate(90 153 46)">height 5 cm</text></svg>
+              </div>
+              <p class="app__p app__p--soft">Worked example: ½ × 8 × 5 = <strong>20 cm²</strong></p>
+              <div class="question">
+                <p class="question__q"><span class="question__n">Question 4</span>Base 6 cm, height 4 cm. What’s the area?</p>
+                <p class="answers"><span>10 cm²</span><span class="is-right"><svg class="icon"><use href="#i-check"/></svg>12 cm²</span><span>24 cm²</span></p>
+              </div>
+              <p class="meter"><span class="meter__label">Practice</span><span class="meter__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="meter__value">4 of 8</span></p>
+            </div>
+          </div>
         </div>
-      </div>
+        <figcaption class="visually-hidden">Design preview of a Grade 6 topic page, Area of a triangle: the key formula, area equals half times base times height, a diagram of a rectangle cut in half, a worked example and a practice question.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="sc-section goals" data-sc-act="flow" aria-labelledby="goals-title">
-    <div class="sc-wrap">
-      <div class="panel goals__grid">
-        <h2 class="goals__title" id="goals-title">Our goals</h2>
+  <section class="sc-section block band band--surface" id="challenge" data-sc-act="flow" aria-labelledby="challenge-title">
+    <div class="sc-wrap block__inner">
+      <div class="panel block__copy">
+        <p class="section-title">Challenge questions</p>
+        <h2 class="block__title" id="challenge-title">A twist on what you just learned</h2>
+        <p class="block__line">The challenge comes from the same topic and level. Get it wrong and the formula comes straight back, then a similar one to try.</p>
+        <p class="actions"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="#learners">See your progress</a></p>
+      </div>
+      <figure class="shot">
+        <div class="app" aria-hidden="true">
+          <div class="app__bar"><span class="app__mark"><svg class="icon"><use href="#i-mark"/></svg></span><span class="app__crumbs">Area of a triangle › Practice</span><span class="app__tag">Design preview</span></div>
+          <div class="app__body challenge">
+            <div class="challenge__card">
+              <p class="challenge__label"><svg class="icon"><use href="#i-bolt"/></svg>Challenge!</p>
+              <p class="app__q">A triangular sail has an area of 24 m² and a base of 8 m. How tall is it?</p>
+              <p class="reply"><span class="reply__box">3 m</span><span class="reply__mark"><svg class="icon"><use href="#i-x"/></svg>Not quite</span></p>
+            </div>
+            <div class="challenge__help">
+              <p class="app__h app__h--small">Nearly! Here’s the idea again.</p>
+              <div class="formula" data-subject="maths"><span class="formula__label">Key formula</span><span class="formula__text">Area = <mark>½</mark> × base × height</span></div>
+              <p class="app__p app__p--soft">Looks like the ½ was missed. Working backwards: 12 = ½ × 6 × h, so h = 12 ÷ 3 = <strong>4 cm</strong>.</p>
+              <p class="next"><span class="next__q">Area 30 cm², base 10 cm. How tall?</span><span class="mock-btn">Try a similar one</span></p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Design preview of a challenge question: a triangular sail has an area of 24 square metres and a base of 8 metres. The answer 3 metres is marked not quite, and the formula card comes back to point out the missing half, with a similar question to try.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sc-section block" id="learners" data-sc-act="flow" aria-labelledby="learners-title">
+    <div class="sc-wrap block__inner">
+      <div class="panel block__copy">
+        <p class="section-title">How it helps learners</p>
+        <h2 class="block__title" id="learners-title">Learn at your own level</h2>
+        <p class="block__line">Anyone can learn at their own level, at school or at home, and earn achievements like Completed Grade 1 along the way.</p>
+        <p class="actions"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="#teachers">See the class tools</a></p>
+      </div>
+      <figure class="shot">
+        <div class="app" aria-hidden="true">
+          <div class="app__bar"><span class="app__mark"><svg class="icon"><use href="#i-mark"/></svg></span><span class="app__crumbs">Student home</span><span class="app__tag">Design preview</span></div>
+          <div class="app__body learner">
+            <div class="learner__who"><span class="avatar">SA</span><span><strong>SwiftAtom</strong><em>Grade 6 · example learner</em></span></div>
+            <div class="learner__ring">
+              <span class="ring" style="--p: 58"><b>7<small>/12</small></b></span>
+              <span class="learner__ring-text"><strong>Grade 6 Maths</strong><em>7 of 12 topics done</em></span>
+            </div>
+            <ul class="bars">
+              <li data-subject="maths"><span>Maths</span><i style="--fill: 58%"></i><em>7/12</em></li>
+              <li data-subject="physics"><span>Physics</span><i style="--fill: 38%"></i><em>3/8</em></li>
+              <li data-subject="chemistry"><span>Chemistry</span><i style="--fill: 33%"></i><em>2/6</em></li>
+              <li data-subject="biology"><span>Biology</span><i style="--fill: 44%"></i><em>4/9</em></li>
+            </ul>
+            <div class="learner__badges">
+              <p class="app__label">Latest achievements</p>
+              <ul class="badges">
+                <li><span class="badge badge--flag"><svg class="icon"><use href="#i-flag"/></svg></span>First Steps</li>
+                <li><span class="badge badge--bolt"><svg class="icon"><use href="#i-bolt"/></svg></span>First Challenge</li>
+                <li class="is-new"><span class="badge badge--bolt"><svg class="icon"><use href="#i-bolt"/></svg></span>Bounce Back<em>New</em></li>
+              </ul>
+              <p class="goal"><span class="goal__name">Solved 10 challenge questions</span><span class="goal__bar"><i style="--fill: 70%"></i></span><span class="goal__value">7 of 10</span></p>
+              <p class="goal goal--locked"><svg class="icon"><use href="#i-lock"/></svg><span class="goal__name">All-Rounder: finish a topic in Maths, Physics, Chemistry and Biology</span></p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Design preview of Student home for an example learner in Grade 6: 7 of 12 Grade 6 Maths topics done, progress bars for each subject, the latest achievements First Steps, First Challenge and Bounce Back, 7 of 10 challenge questions solved towards the next badge, and the locked All-Rounder badge.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sc-section block band band--dark" id="teachers" data-sc-act="flow" aria-labelledby="teachers-title">
+    <div class="sc-wrap block__inner">
+      <div class="panel block__copy">
+        <p class="section-title">How it helps teachers</p>
+        <h2 class="block__title" id="teachers-title">A whole class in minutes</h2>
+        <p class="block__line">Teachers set up a class of up to 300 students, each with a ready-made login, and find the right topic for every lesson.</p>
+        <p class="actions"><a class="button button--primary" href="coming-soon.html?page=teachers">Set up a class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="coming-soon.html?page=log-in">Log in</a></p>
+      </div>
+      <figure class="shot">
+        <div class="app" aria-hidden="true">
+          <div class="app__bar"><span class="app__mark"><svg class="icon"><use href="#i-mark"/></svg></span><span class="app__crumbs">My classes › G7-1</span><span class="app__tag">Design preview</span></div>
+          <div class="app__body klass">
+            <div class="klass__head">
+              <h3 class="app__h">G7-1</h3>
+              <p class="chips"><span class="chip chip--id">Class ID <b>h7Rb4T</b></span><span class="chip">Grade 7</span><span class="chip">28 students</span></p>
+            </div>
+            <p class="goal"><span class="goal__name">Places used</span><span class="goal__bar"><i style="--fill: 9.33%"></i></span><span class="goal__value">28 of 300</span></p>
+            <table class="roster">
+              <thead><tr><th>#</th><th>Student</th><th>Username</th><th>Password</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Aisha</td><td>BraveComet</td><td>Cedar42</td></tr>
+                <tr><td>2</td><td>David</td><td>CosmicTiger</td><td>River73</td></tr>
+                <tr><td>3</td><td>Mei</td><td>SunnyPanda</td><td>Daisy58</td></tr>
+                <tr class="roster__more"><td colspan="4">and 25 more</td></tr>
+              </tbody>
+            </table>
+            <p class="klass__actions"><span class="mock-btn">Print login cards</span><span class="mock-btn mock-btn--line">Add students</span></p>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">Design preview of a class page: class G7-1, Class ID h7Rb4T, Grade 7, 28 of 300 places used, and a roster of students with their usernames and passwords, with buttons to print login cards and add students.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sc-section block goals" id="goals" data-sc-act="flow" aria-labelledby="goals-title">
+    <div class="sc-wrap block__inner">
+      <div class="panel block__copy">
+        <p class="section-title">Our goals</p>
+        <h2 class="block__title" id="goals-title">Made for every learner</h2>
         <ul class="goals__list" data-sc-in data-sc-stagger="70">
           <li><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Make maths and science exciting, not scary.</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-stairs"/></svg><span>Cover every grade from 1 to 12, and keep going into college.</span></li>
@@ -249,7 +410,26 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Let everyone learn comfortably, whatever their eyesight, device or pace.</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-together"/></svg><span>Help students and teachers learn together.</span></li>
         </ul>
+        <p class="actions"><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><button type="button" class="button button--secondary" data-open-themes>Choose a theme</button></p>
       </div>
+      <figure class="shot">
+        <div class="app" aria-hidden="true">
+          <div class="app__bar"><span class="app__mark"><svg class="icon"><use href="#i-mark"/></svg></span><span class="app__crumbs">Settings › Themes</span><span class="app__tag">On this page now</span></div>
+          <div class="app__body looks">
+            <p class="looks__count"><strong>6</strong> themes: <strong>3</strong> for colour blindness and <strong>1</strong> high contrast</p>
+            <ul class="looks__grid">
+              <li><span class="swatch" data-theme="light"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>Light</li>
+              <li><span class="swatch" data-theme="dark"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>Dark</li>
+              <li><span class="swatch" data-theme="red-green"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>Red–green friendly</li>
+              <li><span class="swatch" data-theme="blue-yellow"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>Blue–yellow friendly</li>
+              <li><span class="swatch" data-theme="greyscale"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>Greyscale</li>
+              <li><span class="swatch" data-theme="high-contrast"><span class="swatch__text"><i></i><i></i></span><span class="swatch__btn"></span><span class="swatch__dots"><b></b><b></b><b></b><b></b></span></span>High contrast</li>
+            </ul>
+            <p class="looks__row"><span><strong>Reduce motion</strong><em>Stops everything that moves</em></span><span class="mock-switch"></span></p>
+          </div>
+        </div>
+        <figcaption class="visually-hidden">The theme switcher on this page: six themes, Light, Dark, Red–green friendly, Blue–yellow friendly, Greyscale and High contrast, plus a Reduce motion switch.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -257,7 +437,8 @@
     <div class="sc-wrap">
       <div class="panel">
         <h2 class="invite__title" id="invite-title" data-sc-cue="0.1" data-sc-kinetic="words">Ready to explore?</h2>
-        <p data-sc-in><a class="button button--primary button--large" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p class="invite__line">Your maths and science lab, from Grade 1 to college.</p>
+        <p class="actions" data-sc-in><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="coming-soon.html?page=log-in">Log in</a></p>
       </div>
     </div>
   </section>
@@ -325,16 +506,39 @@
 
 <footer class="foot">
   <div class="sc-wrap foot__inner">
-    <nav aria-label="Footer">
-      <ul class="foot__links">
-        <li><a href="coming-soon.html?page=about">About</a></li>
-        <li><a href="coming-soon.html?page=explore">Explore</a></li>
-        <li><button type="button" data-open-themes>Themes &amp; accessibility</button></li>
-        <li><a href="coming-soon.html?page=contact">Contact</a></li>
-        <li><a href="coming-soon.html?page=privacy">Privacy</a></li>
-      </ul>
-    </nav>
-    <p class="foot__note">© 2026 Apporatory</p>
+    <div class="foot__top">
+      <div class="foot__brand">
+        <p class="brand brand--foot"><span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-mark"/></svg></span><span class="brand__name">Apporatory</span></p>
+        <p class="foot__tagline">Your maths and science lab, from Grade 1 to college.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div class="foot__col">
+          <h2 class="foot__head">Learn</h2>
+          <ul class="foot__links">
+            <li><a href="coming-soon.html?page=explore">Start exploring</a></li>
+            <li><a href="#topics">How a topic works</a></li>
+            <li><a href="coming-soon.html?page=log-in">Log in</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h2 class="foot__head">For teachers</h2>
+          <ul class="foot__links">
+            <li><a href="#teachers">Class tools</a></li>
+            <li><a href="coming-soon.html?page=teachers">Set up a class</a></li>
+          </ul>
+        </div>
+        <div class="foot__col">
+          <h2 class="foot__head">Apporatory</h2>
+          <ul class="foot__links">
+            <li><a href="coming-soon.html?page=about">About</a></li>
+            <li><a href="coming-soon.html?page=contact">Contact</a></li>
+            <li><button type="button" data-open-themes>Themes &amp; accessibility</button></li>
+            <li><button type="button" data-open-sound>Sound</button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="foot__legal"><span>© 2026 Apporatory</span><a href="coming-soon.html?page=privacy">Privacy</a></p>
     <p class="foot__credit">Music: “Study And Relax”, “Cool Vibes” and “Bossa Antigua” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed and made quieter. “Morning Coffee” by HoliznaCC0 is public domain (CC0).</p>
   </div>
 </footer>

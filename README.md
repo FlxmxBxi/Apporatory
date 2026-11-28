@@ -32,7 +32,18 @@ bold through weight rather than size.
 - **Hero:** the name, the tagline "Your maths and science lab, from Grade 1 to college." and **Start exploring**.
   Beside it, maths and science symbols drawn in square dots morph into one another: plus, flask, square root, atom, pi
   and a DNA helix, about 4 seconds on each and 1.5 seconds to change.
-- **What is Apporatory?**, **How it helps**, **Our goals**, **Ready to explore?**
+- **A frosted top bar** with the Apporatory name on the left and compact controls on the right. The bar and the
+  hero panel are the only see-through glass (`backdrop-filter`, with the `-webkit-` prefix and a solid fallback).
+- **Apporatory in numbers:** 14 levels, 4 subjects, 3 parts to every topic and 300 students per class, all from the
+  plan, with a note that the app is still being built.
+- **Product sections** that repeat one block (a kicker, a name, one line with a fact, the button pair, then the app
+  itself): a topic page, a challenge question, Student home with progress and achievements, a teacher's class page,
+  and the theme switcher under **Our goals**. The app isn't built yet, so these are mockups drawn in HTML and CSS and
+  labelled "Design preview"; their progress figures belong to an example learner. Two sections sit on full-width
+  solid bands.
+- **One button pair** in sentence case (filled for the main action, outlined for the second), and fixed colour jobs:
+  the first accent for buttons, the second for links and focus, the third for hard shadows and small marks.
+- **Ready to explore?**, then a footer with the name, three short link columns and one legal line.
 - **Today's explorers. Tomorrow's…**: two slow, endless rows of the jobs explorers grow into. As the section scrolls
   in, stripes in the theme's clashing colours race in, the band opens like a shutter, the rows fly in from opposite
   sides and "Tomorrow's…" slams in once the section holds still.

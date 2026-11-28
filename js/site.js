@@ -136,9 +136,14 @@
       b.addEventListener('click', function () { themesPanel.open(b); });
     });
   }
-  makePanel(document.getElementById('sound-toggle'), document.getElementById('sound-panel'), function () {
+  var soundPanel = makePanel(document.getElementById('sound-toggle'), document.getElementById('sound-panel'), function () {
     return document.getElementById('sound-switch');
   });
+  if (soundPanel) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open-sound]'), function (b) {
+      b.addEventListener('click', function () { soundPanel.open(b); });
+    });
+  }
   syncControls();
 
   // Until the visitor chooses, follow the device.
@@ -233,7 +238,7 @@
   }
 
   // ----------------------------------------------------- click shockwave --
-  var INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"], [role="switch"], [tabindex], .theme-panel, .bar__tools, .roles__viewport';
+  var INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"], [role="switch"], [tabindex], .theme-panel, .bar, .roles__viewport';
   var rings = [];
   document.addEventListener('click', function (e) {
     if (motionOff() || root.classList.contains('is-motion-paused') || e.detail === 0) return;
@@ -280,7 +285,7 @@
   // --------------------------------------------------------- coming soon --
   var soonTitle = document.querySelector('[data-soon-title]');
   if (soonTitle) {
-    var pages = { explore: 'Explore', 'log-in': 'Log in', about: 'About', contact: 'Contact', privacy: 'Privacy' };
+    var pages = { explore: 'Explore', 'log-in': 'Log in', about: 'About', contact: 'Contact', privacy: 'Privacy', teachers: 'Class setup' };
     var page = pages[params.get('page')];
     if (page) {
       soonTitle.textContent = page + ' is coming soon';
