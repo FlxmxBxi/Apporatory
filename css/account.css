@@ -308,7 +308,6 @@ select.field__input { max-width: 22rem; }
 .policy__list { display: grid; gap: 0.5rem; margin: 0 0 0.5rem; padding-left: 1.25rem; max-width: 62ch; color: var(--ink-2); }
 .policy__list li::marker { color: var(--clash); content: "■  "; font-size: 0.8em; }
 .policy__list strong { color: var(--ink); }
-.placeholder { padding: 0.1rem 0.35rem; border: 2px dashed var(--accent); background: var(--surface); color: var(--accent); font-weight: 800; }
 
 /* ------------------------------------------------------------ student home -- */
 .big-fact { margin: 0 0 0.5rem; font-family: var(--display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 900; font-stretch: 114%; }
