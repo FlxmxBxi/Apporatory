@@ -201,7 +201,7 @@
     var size = Math.min(W, H);
     cx = W / 2; cy = H / 2;
     scale = size * 0.54; // the widest symbol (the atom) reaches 0.88 of its box, so this still fits
-    radius = Math.max(1.4, Math.min(3.2, size / 230)); // half the side of each square dot
+    radius = Math.max(1.4, Math.min(3.2, size / 230)); // the radius of each round dot
     var count = size >= 600 ? 1150 : size >= 470 ? 1000 : size >= 340 ? 900 : 600;
     if (count !== n) {
       n = count;
@@ -309,7 +309,8 @@
         for (i = 0; i < n; i++) {
           var f = Math.min(1, Math.max(0, (w - (P[2 * i] / W) * 0.5) / 0.5));
           if (Math.round(f * 5) !== b) continue;
-          ctx.rect(P[2 * i] - radius, P[2 * i + 1] - radius, radius * 2, radius * 2);
+          ctx.moveTo(P[2 * i] + radius, P[2 * i + 1]);
+          ctx.arc(P[2 * i], P[2 * i + 1], radius, 0, TAU);
         }
         ctx.fill();
       }
@@ -317,7 +318,8 @@
       ctx.beginPath();
       ctx.fillStyle = css(current);
       for (i = 0; i < n; i++) {
-        ctx.rect(P[2 * i] - radius, P[2 * i + 1] - radius, radius * 2, radius * 2);
+        ctx.moveTo(P[2 * i] + radius, P[2 * i + 1]);
+        ctx.arc(P[2 * i], P[2 * i + 1], radius, 0, TAU);
       }
       ctx.fill();
     }

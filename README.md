@@ -31,7 +31,7 @@ bold through weight rather than size.
   Orbitals, Vortex and Signs: two tiled patterns each, with slow colour cycling and wavy scanlines) and Shuffle, which
   crossfades to another background about once a minute. Each option has a live preview; the grid stays the default.
 - **Hero:** the name, the tagline "Your maths and science lab, from Grade 1 to college." and **Start exploring**.
-  Beside it, maths and science symbols drawn in square dots morph into one another: plus, flask, square root, atom, pi
+  Beside it, maths and science symbols drawn in round dots morph into one another: plus, flask, square root, atom, pi
   and a DNA helix, about 4 seconds on each and 1.5 seconds to change.
 - **A frosted top bar** with the Apporatory name on the left and compact controls on the right. The bar and the
   hero panel are the only see-through glass (`backdrop-filter`, with the `-webkit-` prefix and a solid fallback).
@@ -137,7 +137,7 @@ css/fonts-inline.css  the same fonts embedded, used when the page is opened from
 js/boot.js            applies the saved or device theme and background before the page paints
 js/site.js            panels, theme switcher, pause and Reduce motion, the jobs strip and its entrance, shockwave
 js/backgrounds.js     the EarthBound-style scenes, their previews and Shuffle
-js/morph.js           the square-dot symbol morph and its click burst
+js/morph.js           the round-dot symbol morph and its click burst
 js/sound.js           the Sound panel, the music pool and the synthesised pop and ambient chords
 js/chrome.js          the top bar, icons and background for the account pages (from coming-soon.html, without Sound)
 js/account-config.js  the Supabase address and public key
