@@ -33,7 +33,6 @@ a { color: inherit; }
   outline-offset: 3px;
   border-radius: 0;
 }
-main [id] { scroll-margin-top: var(--bar-h); }
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -1158,9 +1157,9 @@ html:not([data-motion="off"]):not(.is-motion-paused) .morph { cursor: pointer; }
 }
 
 /* The entrance, scrubbed by scroll (js/site.js publishes each beat from 0 to
-   1, eased): "Today's explorers." drives in from the left, "Tomorrow's..."
-   slams in and drops its shadow, then the stripes race in, the band opens
-   like a shutter and the two rows of jobs fly in from opposite sides. Every
+   1, eased): the stripes race in, "Today's explorers." drives in from the
+   left, the band opens like a shutter, the two rows of jobs fly in from
+   opposite sides, then "Tomorrow's..." slams in and drops its shadow. Every
    beat defaults to 1, the finished frame, which is also what pause, Reduce
    motion and a page without JavaScript show. */
 .roles {

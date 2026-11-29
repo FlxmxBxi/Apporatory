@@ -210,46 +210,30 @@
 
     // The entrance, scrubbed by scroll. "s" is 0 while the section is below
     // the screen, 1 when its top reaches the top (the pin begins) and 2 at the
-    // end of the pinned stretch. The section sits straight under the hero,
-    // whose panel is only on screen until s is about 0.55, so the heading
-    // plays first, as it rises in under the panel: "Today's explorers."
-    // drives in, "Tomorrow's..." slams in and drops its shadow. Then, as the
-    // band comes up, the stripes race in, the shutter opens and the rows fly
-    // in, landing as the pin begins. Each beat eases out hard, so things
-    // arrive fast and stop dead. Through the pinned stretch the scroll also
-    // pushes the two rows of jobs along at different speeds. The push goes
-    // straight onto the lists, not through a custom property on the section,
-    // so a scroll frame doesn't restyle every job.
+    // end of the pinned stretch, so the slam lands while the frame holds still.
+    // Each beat eases out hard, so things arrive fast and stop dead.
     var BEATS = [
-      ['--rs-title', 0.22, 0.42], ['--rs-slam', 0.36, 0.48], ['--rs-shadow', 0.44, 0.52],
-      ['--rs-stripe-1', 0.45, 0.7], ['--rs-stripe-2', 0.5, 0.75], ['--rs-stripe-3', 0.55, 0.8],
-      ['--rs-band', 0.6, 0.85],
-      ['--rs-row-a', 0.75, 1.02], ['--rs-row-b', 0.8, 1.08]
+      ['--rs-stripe-1', 0.5, 0.8], ['--rs-stripe-2', 0.55, 0.85], ['--rs-stripe-3', 0.6, 0.9],
+      ['--rs-title', 0.58, 0.9], ['--rs-band', 0.82, 1.06],
+      ['--rs-row-a', 0.92, 1.24], ['--rs-row-b', 0.98, 1.3],
+      ['--rs-slam', 1.14, 1.3], ['--rs-shadow', 1.24, 1.38]
     ];
-    var pushA = Array.prototype.slice.call(track.children), pushB = Array.prototype.slice.call(trackB.children);
     var storyQueued = false;
     var story = function () {
       storyQueued = false;
       var r = roles.getBoundingClientRect(), vh = window.innerHeight || 1;
-      var pin = Math.min(1, Math.max(0, -r.top / Math.max(r.height - vh, 1)));
-      var s = Math.min(1, Math.max(0, (vh - r.top) / vh)) + pin;
+      var s = Math.min(1, Math.max(0, (vh - r.top) / vh)) + Math.min(1, Math.max(0, -r.top / Math.max(r.height - vh, 1)));
       BEATS.forEach(function (b) {
         var t = Math.min(1, Math.max(0, (s - b[1]) / (b[2] - b[1])));
-        var v = (1 - Math.pow(1 - t, 3)).toFixed(4);
-        if (b[3] !== v) { b[3] = v; roles.style.setProperty(b[0], v); }
+        roles.style.setProperty(b[0], (1 - Math.pow(1 - t, 3)).toFixed(4));
       });
       roles.setAttribute('data-story', s.toFixed(3));
-      var p = motionOff() || reduceMQ.matches ? 0 : pin;
-      var a = p ? (p * -36).toFixed(2) + 'vw 0' : '', c = p ? (p * -16).toFixed(2) + 'vw 0' : '';
-      pushA.forEach(function (el) { el.style.translate = a; });
-      pushB.forEach(function (el) { el.style.translate = c; });
     };
     var queueStory = function () {
       if (!storyQueued) { storyQueued = true; requestAnimationFrame(story); }
     };
     window.addEventListener('scroll', queueStory, { passive: true });
     window.addEventListener('resize', queueStory);
-    document.addEventListener('apporatory:motion', queueStory);
     story();
   }
 
