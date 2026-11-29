@@ -284,8 +284,9 @@
 
   // --------------------------------------------------------- coming soon --
   var soonTitle = document.querySelector('[data-soon-title]');
-  if (soonTitle) {
-    var pages = { explore: 'Explore', 'log-in': 'Log in', about: 'About', contact: 'Contact', privacy: 'Privacy', teachers: 'Class setup' };
+  if (soonTitle && params.get('page') === 'about') location.replace('about.html');
+  else if (soonTitle) {
+    var pages = { explore: 'Explore', 'log-in': 'Log in', contact: 'Contact', privacy: 'Privacy', teachers: 'Class setup' };
     var page = pages[params.get('page')];
     if (page) {
       soonTitle.textContent = page + ' is coming soon';
