@@ -300,6 +300,16 @@ select.field__input { max-width: 22rem; }
 /* Login cards: hidden on screen, laid out to cut from A4 when printed. */
 .cards { display: none; }
 
+/* ---------------------------------------------------------- privacy policy -- */
+.policy { display: grid; gap: 0.25rem; }
+.policy .acct__text { margin-bottom: 0.75rem; max-width: 62ch; }
+.policy__date { margin: 0; color: var(--muted); font-size: 0.94rem; font-weight: 700; }
+.policy__h3 { margin: 1rem 0 0.35rem; font-family: var(--display); font-size: 1rem; font-weight: 800; font-stretch: 108%; letter-spacing: 0.04em; text-transform: uppercase; }
+.policy__list { display: grid; gap: 0.5rem; margin: 0 0 0.5rem; padding-left: 1.25rem; max-width: 62ch; color: var(--ink-2); }
+.policy__list li::marker { color: var(--clash); content: "■  "; font-size: 0.8em; }
+.policy__list strong { color: var(--ink); }
+.placeholder { padding: 0.1rem 0.35rem; border: 2px dashed var(--accent); background: var(--surface); color: var(--accent); font-weight: 800; }
+
 /* ------------------------------------------------------------ student home -- */
 .big-fact { margin: 0 0 0.5rem; font-family: var(--display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 900; font-stretch: 114%; }
 .my-classes { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
