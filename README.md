@@ -29,6 +29,10 @@ bold through weight rather than size.
 - **Other backgrounds:** Themes → Background also offers four EarthBound-style pixel scenes drawn in code (Ripple,
   Orbitals, Vortex and Signs: two tiled patterns each, with slow colour cycling and wavy scanlines) and Shuffle, which
   crossfades to another background about once a minute. Each option has a live preview; the grid stays the default.
+- **Today's explorers. Tomorrow's…** opens the page, straight under the top bar: two slow, endless rows of the jobs
+  explorers grow into. On load, stripes in the theme's clashing colours race in, "Today's explorers." drives in, the
+  band opens like a shutter, the rows fly in from opposite sides and "Tomorrow's…" slams in. Scrolling through the
+  section then pushes the two rows along at different speeds before the hero arrives.
 - **Hero:** the name, the tagline "Your maths and science lab, from Grade 1 to college." and **Start exploring**.
   Beside it, maths and science symbols drawn in square dots morph into one another: plus, flask, square root, atom, pi
   and a DNA helix, about 4 seconds on each and 1.5 seconds to change.
@@ -44,9 +48,6 @@ bold through weight rather than size.
 - **One button pair** in sentence case (filled for the main action, outlined for the second), and fixed colour jobs:
   the first accent for buttons, the second for links and focus, the third for hard shadows and small marks.
 - **Ready to explore?**, then a footer with the name, three short link columns and one legal line.
-- **Today's explorers. Tomorrow's…**: two slow, endless rows of the jobs explorers grow into. As the section scrolls
-  in, stripes in the theme's clashing colours race in, the band opens like a shutter, the rows fly in from opposite
-  sides and "Tomorrow's…" slams in once the section holds still.
 - **Click shockwave:** clicking or tapping empty space sends out a small diamond ring in the theme's accents.
 - **Symbol burst:** clicking or tapping the hero symbol blasts its dots outward; they spring back and the morph carries
   on from where it was.
@@ -73,12 +74,12 @@ bold through weight rather than size.
 - A first visit follows the device's light or dark and reduced-motion settings; any choice is saved on the device.
 - One pause control (top bar, hero and jobs strip) stops the background, the symbols and the jobs together. With
   reduced motion (on the device or in Apporatory) all of it stands still: the symbols show one flask, a pixel scene
-  shows a still frame, the jobs become a plain list, the explorers section arrives finished and clicks make no
+  shows a still frame, the jobs become a plain list, the explorers section starts finished and clicks make no
   shockwave. Everything pauses when the tab is hidden.
 - The pixel scenes never flash: colours cycle slowly and stay faint behind the panels, and no pixel swings in
   brightness more than about once every few seconds.
 - The page stays at 60 frames a second with Chrome's CPU slowed 4x, on the grid, on a pixel scene and while the
-  explorers section scrolls in.
+  explorers section plays in and scrolls by.
 - Keyboard: skip link, visible focus everywhere, the Themes and Sound panels close with Escape and return focus.
 - Sound never starts by itself. The on/off switch and the sliders are standard controls with labels and spoken
   percentages; levels and the switch are saved on the device, and when sound was left on, it waits for the first
