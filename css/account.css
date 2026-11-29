@@ -301,6 +301,13 @@ select.field__input { max-width: 22rem; }
 /* Login cards: hidden on screen, laid out to cut from A4 when printed. */
 .cards { display: none; }
 
+/* --------------------------------------------------------------- usernames -- */
+.username-own { display: grid; gap: 0.45rem; width: 100%; }
+.username-own__ideas { margin-top: 0.35rem; }
+.username-form { width: 100%; margin-top: 0.25rem; }
+.username-form__actions { margin: 0; }
+.acct__card [data-username-saved] { margin-top: 1rem; }
+
 /* ---------------------------------------------------------- privacy policy -- */
 .policy { display: grid; gap: 0.25rem; }
 .policy .acct__text { margin-bottom: 0.75rem; max-width: 62ch; }

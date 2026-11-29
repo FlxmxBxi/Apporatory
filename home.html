@@ -41,6 +41,25 @@
         <h2 class="acct__h2">Your class</h2>
         <ul class="my-classes" data-my-classes></ul>
       </section>
+      <section class="panel acct__card" style="--clash: var(--accent-3)" data-username-card hidden aria-labelledby="username-title">
+        <h2 class="acct__h2" id="username-title">Your username</h2>
+        <p class="big-fact clear" data-username></p>
+        <p class="acct__text" data-username-hint>Apporatory shows this instead of your real name.</p>
+        <button type="button" class="button button--secondary" data-username-edit aria-expanded="false" aria-controls="username-form" hidden>Change username</button>
+        <form class="form username-form" id="username-form" data-username-form hidden novalidate>
+          <div class="field">
+            <label class="field__label" for="new-username">New username</label>
+            <input class="field__input field__input--clear" id="new-username" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="new-username-rules new-username-note">
+            <p class="field__hint" id="new-username-rules">3 to 20 letters, numbers or underscores, starting with a letter.</p>
+            <p class="note" id="new-username-note" role="status" aria-live="polite" hidden></p>
+          </div>
+          <p class="actions username-form__actions">
+            <button type="submit" class="button button--primary">Save username</button>
+            <button type="button" class="button button--secondary" data-username-cancel>Cancel</button>
+          </p>
+        </form>
+        <p class="note note--ok" data-username-saved role="status" aria-live="polite" hidden></p>
+      </section>
     </div>
     <section class="panel" style="--clash: var(--accent-3)">
       <h2 class="acct__h2">Topics are on their way</h2>
@@ -59,6 +78,7 @@
 <script src="vendor/supabase.js"></script>
 <script src="js/account-config.js"></script>
 <script src="js/account.js"></script>
+<script src="js/username-check.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

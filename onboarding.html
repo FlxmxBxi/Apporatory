@@ -81,8 +81,15 @@
       <p class="section-title" data-learner-kicker>Your account</p>
       <h1 class="acct__title">Let's set you up</h1>
       <fieldset class="field" data-username-field>
-        <legend class="field__label"><span class="step-no">1</span>Pick a username</legend>
+        <legend class="field__label"><span class="step-no">1</span><span data-username-legend>Pick a username</span></legend>
         <p class="field__hint">Everyone on Apporatory goes by a username, never their real name.</p>
+        <div class="username-own" data-custom-username hidden>
+          <label class="visually-hidden" for="custom-username">Your username</label>
+          <input class="field__input field__input--clear" id="custom-username" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a username" aria-describedby="custom-username-rules custom-username-note">
+          <p class="field__hint" id="custom-username-rules">3 to 20 letters, numbers or underscores, starting with a letter.</p>
+          <p class="note" id="custom-username-note" role="status" aria-live="polite" hidden></p>
+          <p class="field__hint username-own__ideas">Need an idea? Tap one to use it.</p>
+        </div>
         <div class="pills pills--names" data-username-pills></div>
         <button type="button" class="tool" data-more-names><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Show me others</button>
       </fieldset>
@@ -123,6 +130,7 @@
 <script src="vendor/supabase.js"></script>
 <script src="js/account-config.js"></script>
 <script src="js/account.js"></script>
+<script src="js/username-check.js"></script>
 <script src="js/onboarding.js"></script>
 </body>
 </html>

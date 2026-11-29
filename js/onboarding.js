@@ -106,12 +106,28 @@
       A.$('[data-step="learner"] h1').textContent = 'Hi, ' + me.profile.username + '!';
     }
 
+    // Personal learners type their own username; the word-list picks become
+    // ideas that fill the box. Students without a teacher pick from the list.
+    var own = role === 'personal' && !classStudent;
+    var input = A.$('#custom-username');
+    var checker = null;
+    if (own) {
+      A.$('[data-custom-username]').hidden = false;
+      A.$('[data-username-legend]').textContent = 'Choose your username';
+      checker = window.UsernameCheck(input, A.$('#custom-username-note'));
+      pills.addEventListener('change', function (e) {
+        if (e.target.name !== 'username') return;
+        input.value = e.target.value;
+        checker.check();
+      });
+    }
+
     async function names() {
       pills.innerHTML = '<p class="field__hint">Finding usernames…</p>';
       var res = await A.sb.rpc('suggest_usernames', { how_many: 6 });
       if (res.error) { pills.innerHTML = ''; A.say(note, A.friendlyError(res.error), 'error'); return; }
       pills.innerHTML = res.data.map(function (n, i) {
-        return '<label class="pill pill--name"><input type="radio" name="username" value="' + A.esc(n) + '"' + (i ? '' : ' checked') + '><span>' + A.esc(n) + '</span></label>';
+        return '<label class="pill pill--name"><input type="radio" name="username" value="' + A.esc(n) + '"' + (i || own ? '' : ' checked') + '><span>' + A.esc(n) + '</span></label>';
       }).join('');
     }
     if (!classStudent) {
@@ -123,9 +139,14 @@
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       var subject = form.querySelector('input[name="first_subject"]:checked');
-      var username = form.querySelector('input[name="username"]:checked');
+      var picked = form.querySelector('input[name="username"]:checked');
+      var username = picked ? picked.value : '';
       var curriculum = form.querySelector('input[name="curriculum"]:checked');
-      if (!classStudent && !username) { A.say(note, 'Pick a username.', 'error'); return; }
+      if (own) {
+        username = input.value.trim();
+        if (!username) { A.say(note, 'Choose a username.', 'error'); input.focus(); return; }
+        if (!(await checker.check()).ok) { A.say(note, 'Choose a different username first.', 'error'); input.focus(); return; }
+      } else if (!classStudent && !username) { A.say(note, 'Pick a username.', 'error'); return; }
       if (!classStudent && !select.value) { A.say(note, 'Choose a level.', 'error'); select.focus(); return; }
       if (!subject) { A.say(note, 'Pick a first subject.', 'error'); return; }
       var button = form.querySelector('button[type="submit"]');
@@ -134,12 +155,13 @@
       var res = classStudent
         ? await A.sb.from('profiles').update({ first_subject: subject.value, onboarded_at: now }).eq('id', me.user.id)
         : await A.sb.from('profiles').insert({
-          id: me.user.id, role: role, username: username.value, level: select.value,
+          id: me.user.id, role: role, username: username, level: select.value,
           curriculum: curriculum ? curriculum.value : null, first_subject: subject.value, onboarded_at: now
         });
       if (res.error) {
         A.busy(button, false);
-        if (res.error.code === '23505') { A.say(note, 'Someone just took that username. Here are some others.', 'error'); names(); return; }
+        if (res.error.code === '23505') { A.say(note, 'Someone just took that username. Please choose another one.', 'error'); if (!own) names(); return; }
+        if (own && res.error.code === '22023') { checker.showProblem(res.error.message); A.say(note, ''); input.focus(); return; }
         A.say(note, A.friendlyError(res.error), 'error');
         return;
       }
