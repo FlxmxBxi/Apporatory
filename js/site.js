@@ -210,12 +210,13 @@
 
     // The entrance, scrubbed by scroll. "s" is 0 while the section is below
     // the screen, 1 when its top reaches the top (the pin begins) and 2 at the
-    // end of the pinned stretch, so the rows land while the frame holds still.
+    // end of the pinned stretch, so the slam lands while the frame holds still.
     // Each beat eases out hard, so things arrive fast and stop dead.
     var BEATS = [
       ['--rs-stripe-1', 0.5, 0.8], ['--rs-stripe-2', 0.55, 0.85], ['--rs-stripe-3', 0.6, 0.9],
-      ['--rs-band', 0.82, 1.06],
-      ['--rs-row-a', 0.92, 1.24], ['--rs-row-b', 0.98, 1.3]
+      ['--rs-title', 0.58, 0.9], ['--rs-band', 0.82, 1.06],
+      ['--rs-row-a', 0.92, 1.24], ['--rs-row-b', 0.98, 1.3],
+      ['--rs-slam', 1.14, 1.3], ['--rs-shadow', 1.24, 1.38]
     ];
     var storyQueued = false;
     var story = function () {
