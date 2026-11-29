@@ -1157,13 +1157,12 @@ html:not([data-motion="off"]):not(.is-motion-paused) .morph { cursor: pointer; }
   box-shadow: calc(7px * var(--rs-shadow)) calc(7px * var(--rs-shadow)) 0 var(--bg), calc(9px * var(--rs-shadow)) calc(9px * var(--rs-shadow)) 0 var(--ink);
 }
 
-/* The entrance, played on load because the section opens the page
-   (js/site.js publishes each beat from 0 to 1, eased): the stripes race in,
-   "Today's explorers." drives in from the left, the band opens like a
-   shutter, the two rows of jobs fly in from opposite sides, then
-   "Tomorrow's..." slams in and drops its shadow. Every beat defaults to 1,
-   the finished frame, which is also what pause, Reduce motion and a page
-   without JavaScript show. */
+/* The entrance, scrubbed by scroll (js/site.js publishes each beat from 0 to
+   1, eased): "Today's explorers." drives in from the left, "Tomorrow's..."
+   slams in and drops its shadow, then the stripes race in, the band opens
+   like a shutter and the two rows of jobs fly in from opposite sides. Every
+   beat defaults to 1, the finished frame, which is also what pause, Reduce
+   motion and a page without JavaScript show. */
 .roles {
   --rs-stripe-1: 1; --rs-stripe-2: 1; --rs-stripe-3: 1;
   --rs-title: 1; --rs-band: 1; --rs-row-a: 1; --rs-row-b: 1;
