@@ -28,6 +28,7 @@
   text-transform: uppercase;
 }
 .acct__title:focus { outline: none; }
+.acct__title--greeting { text-transform: none; letter-spacing: -0.01em; }
 .acct__lede { margin: 0; max-width: 56ch; color: var(--ink-2); font-size: var(--sc-t-base); }
 .acct__h2 {
   margin: 0 0 0.5rem;
