@@ -1,5 +1,7 @@
-/* Student home (also for Personal use): username, level, first subject and,
-   for class students, their class. */
+/* Student home (also for Personal use): a greeting by name, level, first
+   subject and, for class students, their class. Class students are greeted
+   by the name their teacher typed, Google learners by their Google name, and
+   anyone without either by their username. */
 (async function () {
   'use strict';
   var A = window.Account;
@@ -9,7 +11,14 @@
   var p = me.profile;
   var subjects = { maths: 'Maths', physics: 'Physics', chemistry: 'Chemistry', biology: 'Biology' };
   A.$('[data-kicker]').textContent = p.role === 'personal' ? 'Personal use' : 'Student home';
-  A.$('[data-hello]').textContent = 'Hi, ' + (p.username || 'explorer') + '!';
+  var meta = me.user.user_metadata || {};
+  var rosterName = '';
+  if (p.role === 'student') {
+    var named = await A.sb.rpc('my_name');
+    if (!named.error && named.data) rosterName = named.data.trim();
+  }
+  var name = rosterName || (meta.full_name || meta.name || '').trim() || p.username || 'explorer';
+  A.$('[data-hello]').textContent = 'Hi, ' + name + '!';
   A.$('[data-sub]').textContent = 'This is your page. Only you can see it.';
   A.$('[data-level]').textContent = p.level ? A.label(A.LEVELS, p.level) : 'Not picked yet';
   A.$('[data-subject]').textContent = p.first_subject ? 'First subject: ' + subjects[p.first_subject] + '.' : '';
