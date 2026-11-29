@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Apporatory</title>
+<meta name="description" content="What Apporatory collects, why, where it is kept, and how to have it deleted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap acct__wrap--narrow">
+    <header class="acct__head panel">
+      <p class="section-title">Privacy</p>
+      <h1 class="acct__title">Your privacy on Apporatory</h1>
+      <p class="acct__lede">This page explains, in plain words, what Apporatory keeps about the people who use it, why, where it is kept and how to have it deleted. It is written for teachers, parents and learners. Many of our class students are children, so we keep as little as we can.</p>
+      <p class="policy__date">Last updated 29 November 2026.</p>
+    </header>
+
+    <section class="panel policy" style="--clash: var(--accent)" aria-labelledby="p-short">
+      <h2 class="acct__h2" id="p-short">The short version</h2>
+      <ul class="policy__list">
+        <li>You can explore Apporatory without an account.</li>
+        <li>Teachers and personal learners sign in with Google. Class students sign in with a username and password from a login card their teacher prints. They never give us an email address.</li>
+        <li>We show no adverts, we don't sell or rent anyone's information, and we don't use tracking or analytics tools.</li>
+        <li>Account data is kept with Supabase, in Singapore.</li>
+        <li>You can ask us to delete an account at any time.</li>
+      </ul>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent-2)" aria-labelledby="p-collect">
+      <h2 class="acct__h2" id="p-collect">What we keep, and why</h2>
+
+      <h3 class="policy__h3">Teachers and personal learners (Google sign-in)</h3>
+      <ul class="policy__list">
+        <li><strong>From Google:</strong> your name, your email address, your Google account ID and a link to your Google profile picture. We use these only to sign you in and to greet you. Apporatory doesn't show the picture or email you.</li>
+        <li><strong>Teachers:</strong> your school's curriculum (IB, UK, US or Other) and, if you choose, the grades and subjects you teach.</li>
+        <li><strong>Personal learners and students without a teacher:</strong> the username you pick from our word lists (such as "BraveComet"), your starting level, your curriculum if you give one, and your first subject.</li>
+        <li>When you signed up and last signed in, which our sign-in service records.</li>
+      </ul>
+
+      <h3 class="policy__h3">Classes</h3>
+      <ul class="policy__list">
+        <li>The class name, its grade and its Class ID.</li>
+        <li>Each student's name as the teacher types it. First names are enough, plus an initial for repeats ("David L").</li>
+        <li>An optional colour theme for a student, such as a colourblind-friendly theme. We save only the theme, never a reason for it.</li>
+      </ul>
+
+      <h3 class="policy__h3">Class students (login cards)</h3>
+      <ul class="policy__list">
+        <li><strong>Username and password:</strong> Apporatory makes these up from friendly word lists. They are never based on the student's real name.</li>
+        <li><strong>The teacher can see every student's password at any time,</strong> so they can reprint a card or read it out. Only the teacher of that class can see them: other teachers, other students and the public can't. A teacher can reset a password with one click.</li>
+        <li>The student's level (from the class grade) and the first subject they pick.</li>
+        <li>A student's real name is seen only by their teacher. Everywhere else, students appear by username. There are no public profiles, messages or chat.</li>
+        <li>Behind the scenes each student account has a made-up internal address (it ends in ".invalid" and can't receive email), because our sign-in service needs one.</li>
+      </ul>
+
+      <h3 class="policy__h3">Keeping logins safe</h3>
+      <ul class="policy__list">
+        <li>Card passwords are easy to read, so we count wrong tries. After five wrong tries in a row, that username is paused for five minutes, and the teacher can see the pause on the class page.</li>
+        <li>To slow down guessing, we also keep the network (IP) address that wrong tries come from, with a count of recent wrong tries. It isn't linked to anyone's account.</li>
+        <li>Our sign-in, database and web hosting services keep short technical logs, such as network addresses and times, to run and protect the service.</li>
+      </ul>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent-3)" aria-labelledby="p-browser">
+      <h2 class="acct__h2" id="p-browser">What your browser keeps</h2>
+      <p class="acct__text">Apporatory uses no advertising or tracking cookies. Your browser's own storage on your device keeps:</p>
+      <ul class="policy__list">
+        <li>your choices of theme, background, Reduce motion and sound levels;</li>
+        <li>while you're signed in, your sign-in session, so you stay signed in;</li>
+        <li>for a moment during sign-up, which kind of account you picked.</li>
+      </ul>
+      <p class="acct__text">Signing out removes the session. You can clear everything else in your browser's settings. On a shared school computer, students should sign out when they finish.</p>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent)" aria-labelledby="p-where">
+      <h2 class="acct__h2" id="p-where">Where it is kept and who helps us</h2>
+      <ul class="policy__list">
+        <li><strong>Supabase</strong> runs our database and sign-in. All account and class data is stored on Supabase servers in <strong>Singapore</strong>.</li>
+        <li><strong>Google</strong> confirms who you are when you choose Continue with Google. Class students don't use Google.</li>
+        <li><strong>Vercel</strong> hosts the website's pages.</li>
+      </ul>
+      <p class="acct__text">These services handle data only to run Apporatory for us. The site's fonts, music and code come from our own address, so pages don't load anything from other companies.</p>
+      <p class="acct__text">We never sell, rent or share anyone's information for advertising. We would only hand it over if the law required it.</p>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent-2)" aria-labelledby="p-children">
+      <h2 class="acct__h2" id="p-children">Children</h2>
+      <ul class="policy__list">
+        <li>Class students are set up by their teacher, who decides what name to type for each student. Students don't give us an email address, phone number or photo.</li>
+        <li>Children under 13 who learn on their own should sign up through a parent's or guardian's Google account.</li>
+        <li>Parents can ask their child's teacher or school what is kept, or contact us directly (below).</li>
+      </ul>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent-3)" aria-labelledby="p-delete">
+      <h2 class="acct__h2" id="p-delete">Seeing, changing or deleting data</h2>
+      <ul class="policy__list">
+        <li><strong>Teachers</strong> can remove a student from the class page. That deletes the student's account and login straight away.</li>
+        <li>To get a copy of your data, correct it, or delete your account, a whole class or a child's account, email us. We delete it within 30 days. When we delete a teacher's account, we also delete their classes and their students' accounts.</li>
+        <li>Class IDs are never handed out again, even after a class is deleted, so a new class can't be mistaken for an old one.</li>
+      </ul>
+    </section>
+
+    <section class="panel policy" style="--clash: var(--accent)" aria-labelledby="p-contact">
+      <h2 class="acct__h2" id="p-contact">Contact</h2>
+      <p class="acct__text">Questions, requests or worries about privacy: email <mark class="placeholder" data-placeholder="contact-email">[CONTACT EMAIL — PLACEHOLDER, NOT YET SET]</mark>.</p>
+      <p class="acct__text">If we change this page, we'll update the date at the top.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot-mini no-print">
+  <p class="sc-wrap foot-mini__inner"><span>© 2026 Apporatory</span><a href="privacy.html" aria-current="page">Privacy</a></p>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+</body>
+</html>

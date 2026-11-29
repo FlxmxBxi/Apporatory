@@ -1441,6 +1441,12 @@ html.is-regrading *::after {
 .soon__text { margin: 0; max-width: 36ch; font-size: var(--sc-t-lg); color: var(--ink-2); }
 .soon__credit { margin: 0.5rem 0 0; max-width: 52ch; font-size: var(--sc-t-xs); color: var(--ink-2); }
 
+/* A one-line footer for every page that isn't the landing page. */
+.foot-mini { position: relative; border-top: var(--border-w) solid var(--line-strong); background: var(--band-bg); color: var(--band-ink); }
+.foot-mini__inner { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; margin: 0; padding-block: 1.1rem; font-size: var(--sc-t-sm); }
+.foot-mini a { color: var(--band-ink); font-weight: 800; text-underline-offset: 0.2em; }
+.foot-mini a:focus-visible { outline-color: var(--band-accent); }
+
 /* -------------------------------------------------------------------- phone -- */
 @media (max-width: 640px) {
   .bar { padding-inline: 0.75rem; gap: 0.5rem; }
