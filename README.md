@@ -129,6 +129,7 @@ class-new.html        Create a class
 class.html            Class page: Class ID, roster, resets and printable login cards
 home.html             Student home, also for Personal use
 privacy.html          the privacy policy, linked from every page's footer
+terms.html            the terms of service, linked next to Privacy in every footer
 about.html            About: what Apporatory is, who it's for and why
 coming-soon.html      where Start exploring goes for now
 css/themes.css        the six themes and their clashing accents
