@@ -116,14 +116,34 @@
     return me;
   }
 
-  // The top bar's Log in button becomes a way back to your own page.
+  // Every Log in link becomes a way back to your own page.
   async function syncBar() {
-    var link = $('[data-account-link]');
-    if (!link) return;
+    var links = $$('[data-account-link]');
+    if (!links.length) return;
     var me = await getProfile();
     if (!me.user) return;
-    link.href = homeFor(me.profile);
-    link.textContent = me.profile && me.profile.role === 'teacher' ? 'My classes' : 'My page';
+    var text = !me.profile || !me.profile.onboarded_at ? 'Finish signing up'
+      : me.profile.role === 'teacher' ? 'My classes' : 'My page';
+    links.forEach(function (link) {
+      link.href = homeFor(me.profile);
+      link.textContent = text;
+    });
+  }
+
+  // Supabase sends Google sign-in back to the Site URL (usually the home
+  // page) when the return address isn't on its allowed list. Wherever it
+  // lands, finish the sign-in and carry on to the right page.
+  function finishStraySignIn() {
+    if (/onboarding\.html$/.test(location.pathname)) return;
+    var query = new URLSearchParams(location.search);
+    if (query.get('error_description') || /error_description=/.test(location.hash)) {
+      location.replace(page('onboarding.html') + location.search + location.hash);
+      return;
+    }
+    if (!query.get('code')) return;
+    getProfile().then(function (me) {
+      if (me.user) go(homeFor(me.profile));
+    });
   }
 
   function applyTheme(theme) {
@@ -157,6 +177,7 @@
     friendlyError: friendlyError, invoke: invoke, siteAddress: cfg.siteAddress || location.host || 'apporatory'
   };
 
+  finishStraySignIn();
   syncBar();
   $$('[data-sign-out]').forEach(function (b) { b.addEventListener('click', signOut); });
 })();

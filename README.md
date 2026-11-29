@@ -144,6 +144,7 @@ js/sound.js           the Sound panel, the music pool and the synthesised pop an
 js/chrome.js          the top bar, icons and background for the account pages (from coming-soon.html, without Sound)
 js/account-config.js  the Supabase address and public key
 js/account.js         shared account helpers: the Supabase client, Google sign-in, profiles and routing
+js/account-bar.js     on the home, About, Privacy, Terms and Coming soon pages: loads the account scripts only for signed-in visitors
 js/*.js               one script per account page (login, signup, onboarding, teacher, class-new, class, home)
 css/account.css       the account pages, the roster and the A4 login cards
 audio/                four music tracks and their licences (audio/LICENSE.txt)

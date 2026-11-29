@@ -89,7 +89,7 @@
     <button type="button" class="tool" id="sound-toggle" aria-expanded="false" aria-controls="sound-panel">
       <svg class="icon icon--sound-off" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="icon icon--sound-on" aria-hidden="true"><use href="#i-sound"/></svg><span class="tool__label">Sound</span>
     </button>
-    <a class="tool" href="login.html">Log in</a>
+    <a class="tool" href="login.html" data-account-link>Log in</a>
   </nav>
   <div class="theme-panel" id="theme-panel" role="dialog" aria-labelledby="theme-panel-title" hidden>
     <h2 class="theme-panel__title" id="theme-panel-title">Themes</h2>
@@ -370,7 +370,7 @@
         <p class="section-title">How it helps teachers</p>
         <h2 class="block__title" id="teachers-title">A whole class in minutes</h2>
         <p class="block__line">Teachers set up a class of up to 300 students, each with a ready-made login, and find the right topic for every lesson.</p>
-        <p class="actions"><a class="button button--primary" href="signup.html?as=teacher">Set up a class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="login.html">Log in</a></p>
+        <p class="actions"><a class="button button--primary" href="signup.html?as=teacher">Set up a class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="login.html" data-account-link>Log in</a></p>
       </div>
       <figure class="shot">
         <div class="app" aria-hidden="true">
@@ -438,7 +438,7 @@
       <div class="panel">
         <h2 class="invite__title" id="invite-title" data-sc-cue="0.1" data-sc-kinetic="words">Ready to explore?</h2>
         <p class="invite__line">Your maths and science lab, from Grade 1 to college.</p>
-        <p class="actions" data-sc-in><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="login.html">Log in</a></p>
+        <p class="actions" data-sc-in><a class="button button--primary" href="coming-soon.html?page=explore">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button button--secondary" href="login.html" data-account-link>Log in</a></p>
       </div>
     </div>
   </section>
@@ -517,7 +517,7 @@
           <ul class="foot__links">
             <li><a href="coming-soon.html?page=explore">Start exploring</a></li>
             <li><a href="#topics">How a topic works</a></li>
-            <li><a href="login.html">Log in</a></li>
+            <li><a href="login.html" data-account-link>Log in</a></li>
           </ul>
         </div>
         <div class="foot__col">
@@ -548,5 +548,6 @@
 <script src="js/backgrounds.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/morph.js"></script>
+<script src="js/account-bar.js"></script>
 </body>
 </html>
