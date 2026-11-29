@@ -17,7 +17,7 @@
   function time(iso) { return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
   async function load() {
-    var c = await A.sb.from('classes').select('id, name, code, grade, created_at').eq('id', classId).maybeSingle();
+    var c = await A.sb.from('classes').select('id, name, code, grade, region, created_at').eq('id', classId).maybeSingle();
     if (c.error || !c.data) { A.say(note, 'That class wasn\u2019t found. It may belong to another teacher.', 'error'); return false; }
     cls = c.data;
     var r = await A.sb.from('class_students')
@@ -34,8 +34,21 @@
     var n = students.length;
     A.$('[data-class-meta]').textContent = (cls.grade ? A.label(A.LEVELS, cls.grade) + ' · ' : '') + n + (n === 1 ? ' student' : ' students');
     A.$('[data-class-code]').textContent = cls.code;
+    var R = window.Regions;
+    A.$('[data-class-region]').innerHTML = (cls.region ? '' : '<option value="" selected>Not set: each student\u2019s own</option>') +
+      R.options(cls.region, false);
     A.$('[data-head]').hidden = false;
   }
+
+  A.$('[data-class-region]').addEventListener('change', async function (e) {
+    var saved = A.$('[data-region-saved]');
+    var value = e.target.value || null;
+    saved.textContent = 'Saving\u2026';
+    var res = await A.sb.from('classes').update({ region: value }).eq('id', classId);
+    if (res.error) { saved.textContent = ''; A.say(note, A.friendlyError(res.error), 'error'); return; }
+    cls.region = value;
+    saved.textContent = 'Saved';
+  });
 
   function renderRoster() {
     var rows = students.map(function (s, i) {

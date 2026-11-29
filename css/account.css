@@ -308,6 +308,27 @@ select.field__input { max-width: 22rem; }
 .username-form__actions { margin: 0; }
 .acct__card [data-username-saved] { margin-top: 1rem; }
 
+/* --------------------------------------------------------- region and units -- */
+.region-pick { display: grid; gap: 1rem; width: 100%; }
+.region-pick__select { max-width: 30rem; }
+.region-custom { display: grid; gap: 0.9rem; padding: 1rem; border: var(--border-w) solid var(--line-strong); border-left-width: 6px; border-left-color: var(--accent-3); }
+.region-custom__legend { font-size: 0.95rem; }
+.region-custom select.field__input { max-width: 20rem; }
+.region-preview {
+  padding: 0.9rem 1rem;
+  border: var(--border-w) solid var(--line-strong);
+  background: var(--band-bg);
+  color: var(--band-ink);
+  box-shadow: 5px 5px 0 var(--accent-2);
+}
+.region-preview__title { margin: 0 0 0.5rem; font-family: var(--display); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--band-accent); }
+.region-preview__list { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.region-preview__list li { padding-left: 1.1rem; position: relative; }
+.region-preview__list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem; background: var(--band-accent); }
+.class-region { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0.75rem 0 0; }
+.class-region__label { font-weight: 800; }
+.class-region__saved { color: var(--accent-2); font-weight: 800; font-size: 0.9rem; }
+
 /* ---------------------------------------------------------- privacy policy -- */
 .policy { display: grid; gap: 0.25rem; }
 .policy .acct__text { margin-bottom: 0.75rem; max-width: 62ch; }

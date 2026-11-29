@@ -60,6 +60,11 @@
     A.$('[data-grade-pills]').innerHTML = A.LEVELS.map(function (l) {
       return '<label class="pill"><input type="checkbox" name="grade" value="' + l[0] + '"><span>' + A.esc(l[1]) + '</span></label>';
     }).join('');
+    var region = window.Regions.picker(A.$('[data-region-teacher]'), {
+      id: 'teacher-region',
+      label: '<span class="step-no">3</span>Where do you teach?',
+      hint: 'Questions use this region\u2019s units and money, and your new classes start with it. Pick Custom to choose each unit yourself.'
+    });
     step('teacher');
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -68,7 +73,7 @@
       var button = form.querySelector('button[type="submit"]');
       A.busy(button, true, 'Saving\u2026');
       var values = function (name) { return A.$$('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; }); };
-      var res = await A.sb.from('profiles').insert({
+      var res = await A.sb.from('profiles').insert(Object.assign({
         id: me.user.id,
         role: 'teacher',
         display_name: fullName.slice(0, 80) || null,
@@ -76,7 +81,7 @@
         teaches_grades: values('grade'),
         teaches_subjects: values('subject'),
         onboarded_at: new Date().toISOString()
-      });
+      }, region.value()));
       if (res.error) { A.busy(button, false); A.say(note, A.friendlyError(res.error), 'error'); return; }
       A.remember(A.KEY_ROLE, null);
       A.go('class-new.html?first=1');
@@ -97,13 +102,22 @@
       return '<option value="' + l[0] + '">' + A.esc(l[1]) + '</option>';
     }).join('');
 
-    // A class student already has a username and their class sets the level.
+    // A class student already has a username, and their class sets the level
+    // and the region (they can change the region later in Settings).
+    var region = null;
     if (classStudent) {
       A.$('[data-username-field]').hidden = true;
       A.$('[data-level-field]').hidden = true;
       A.$('[data-curriculum-field]').hidden = true;
+      A.$('[data-region-learner]').hidden = true;
       A.$('[data-subject-no]').textContent = '1';
       A.$('[data-step="learner"] h1').textContent = 'Hi, ' + me.profile.username + '!';
+    } else {
+      region = window.Regions.picker(A.$('[data-region-learner]'), {
+        id: 'learner-region',
+        label: '<span class="step-no">4</span>Where do you live?',
+        hint: 'Questions use this region\u2019s units and money. Pick Custom to choose each unit yourself. You can change it later.'
+      });
     }
 
     // Personal learners type their own username; the word-list picks become
@@ -154,10 +168,10 @@
       var now = new Date().toISOString();
       var res = classStudent
         ? await A.sb.from('profiles').update({ first_subject: subject.value, onboarded_at: now }).eq('id', me.user.id)
-        : await A.sb.from('profiles').insert({
+        : await A.sb.from('profiles').insert(Object.assign({
           id: me.user.id, role: role, username: username, level: select.value,
           curriculum: curriculum ? curriculum.value : null, first_subject: subject.value, onboarded_at: now
-        });
+        }, region.value()));
       if (res.error) {
         A.busy(button, false);
         if (res.error.code === '23505') { A.say(note, 'Someone just took that username. Please choose another one.', 'error'); if (!own) names(); return; }
