@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My classes · Apporatory</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap">
+    <header class="acct__head panel acct__head--row">
+      <div>
+        <p class="section-title">Teacher home</p>
+        <h1 class="acct__title">My classes</h1>
+        <p class="acct__lede" data-hello></p>
+      </div>
+      <p class="actions acct__head-actions">
+        <a class="button button--primary" href="class-new.html"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Create a class</a>
+        <button type="button" class="button button--secondary" data-sign-out><svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg>Sign out</button>
+      </p>
+    </header>
+    <p class="note" data-note role="status" hidden></p>
+    <ul class="classes" data-classes aria-label="Your classes"></ul>
+    <section class="panel empty" data-empty hidden>
+      <svg class="icon acct__art" aria-hidden="true"><use href="#i-class"/></svg>
+      <h2 class="acct__h2">No classes yet</h2>
+      <p class="acct__text">Create a class, add your students' names, and Apporatory makes a login for every one of them.</p>
+      <a class="button button--primary" href="class-new.html">Create your first class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+project_id = "aflbwasnxwwitsojdffe"
+
+[auth]
+site_url = "http://localhost:4500"
+additional_redirect_urls = ["http://localhost:4500/**", "http://127.0.0.1:4500/**"]
+
+# Both functions check their callers themselves: class-accounts reads the
+# teacher's session, student-login runs the card-password guard.
+[functions.class-accounts]
+verify_jwt = false
+
+[functions.student-login]
+verify_jwt = false

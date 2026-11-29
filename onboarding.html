@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting started · Apporatory</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap acct__wrap--narrow">
+    <section class="panel" data-step="loading">
+      <p class="section-title">One moment</p>
+      <h1 class="acct__title">Signing you in…</h1>
+    </section>
+
+    <section class="panel" data-step="error" hidden>
+      <p class="section-title">Sign-in stopped</p>
+      <h1 class="acct__title">That didn't work</h1>
+      <p class="acct__text" data-error-text></p>
+      <p class="actions"><a class="button button--primary" href="login.html">Back to Log in</a></p>
+    </section>
+
+    <section class="panel" data-step="choose" hidden>
+      <p class="section-title">Nearly there</p>
+      <h1 class="acct__title">How will you use Apporatory?</h1>
+      <div class="yesno yesno--three" role="group" aria-label="How will you use Apporatory?">
+        <button type="button" class="button button--secondary" data-pick="personal">Personal use</button>
+        <button type="button" class="button button--secondary" data-pick="teacher">Teacher</button>
+        <button type="button" class="button button--secondary" data-pick="student">Student</button>
+      </div>
+      <div class="next__more" data-has-teacher hidden>
+        <h2 class="acct__h2">Do you have a teacher?</h2>
+        <div class="yesno">
+          <button type="button" class="button button--secondary" data-class-student="yes">Yes, I have a teacher</button>
+          <button type="button" class="button button--secondary" data-class-student="no">No, just me</button>
+        </div>
+        <p class="acct__text" data-card-hint hidden>Students with a teacher log in with the username and password on their login card instead. <button type="button" class="linkish" data-sign-out>Sign out and use my card</button></p>
+      </div>
+    </section>
+
+    <form class="panel form" data-step="teacher" hidden novalidate>
+      <p class="section-title">Teacher account</p>
+      <h1 class="acct__title">Welcome<span data-first-name></span></h1>
+      <fieldset class="field">
+        <legend class="field__label"><span class="step-no">1</span>Which curriculum does your school follow?</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="curriculum" value="ib" required><span>IB</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="uk"><span>UK</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="us"><span>US</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="other"><span>Other</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="field__label"><span class="step-no">2</span>Which grades and subjects do you teach? <span class="field__opt">Optional</span></legend>
+        <div class="pills pills--small" data-grade-pills></div>
+        <div class="pills pills--small">
+          <label class="pill"><input type="checkbox" name="subject" value="maths"><span>Maths</span></label>
+          <label class="pill"><input type="checkbox" name="subject" value="physics"><span>Physics</span></label>
+          <label class="pill"><input type="checkbox" name="subject" value="chemistry"><span>Chemistry</span></label>
+          <label class="pill"><input type="checkbox" name="subject" value="biology"><span>Biology</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="button button--primary">Next: create your first class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="note" data-note role="status" aria-live="polite" hidden></p>
+    </form>
+
+    <form class="panel form" data-step="learner" hidden novalidate>
+      <p class="section-title" data-learner-kicker>Your account</p>
+      <h1 class="acct__title">Let's set you up</h1>
+      <fieldset class="field" data-username-field>
+        <legend class="field__label"><span class="step-no">1</span>Pick a username</legend>
+        <p class="field__hint">Everyone on Apporatory goes by a username, never their real name.</p>
+        <div class="pills pills--names" data-username-pills></div>
+        <button type="button" class="tool" data-more-names><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Show me others</button>
+      </fieldset>
+      <div class="field" data-level-field>
+        <label class="field__label" for="level"><span class="step-no">2</span><span data-level-label>Starting level</span></label>
+        <select class="field__input" id="level" name="level" required></select>
+      </div>
+      <fieldset class="field" data-curriculum-field>
+        <legend class="field__label"><span class="step-no">3</span>Curriculum <span class="field__opt">Optional</span></legend>
+        <div class="pills pills--small">
+          <label class="pill"><input type="radio" name="curriculum" value="ib"><span>IB</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="uk"><span>UK</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="us"><span>US</span></label>
+          <label class="pill"><input type="radio" name="curriculum" value="other"><span>Other or not sure</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="field__label"><span class="step-no" data-subject-no>4</span>Pick a first subject</legend>
+        <div class="pills">
+          <label class="pill pill--maths"><input type="radio" name="first_subject" value="maths" required><span><svg class="icon" aria-hidden="true"><use href="#i-sigma"/></svg>Maths</span></label>
+          <label class="pill pill--physics"><input type="radio" name="first_subject" value="physics"><span><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg>Physics</span></label>
+          <label class="pill pill--chemistry"><input type="radio" name="first_subject" value="chemistry"><span><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Chemistry</span></label>
+          <label class="pill pill--biology"><input type="radio" name="first_subject" value="biology"><span><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>Biology</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="button button--primary">Start exploring<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="note" data-note role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</main>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/onboarding.js"></script>
+</body>
+</html>

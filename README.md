@@ -2,8 +2,9 @@
 
 The landing page for Apporatory, a place to explore maths and science from Grade 1 to college.
 
-It is one static page (`index.html`) plus a "Coming soon" page for links that have nothing behind them yet. Plain HTML,
-CSS and JavaScript: no framework and no build step.
+It is a static landing page (`index.html`), the account pages (log in, sign-up, onboarding, teacher classes and
+student home) and a "Coming soon" page for links that have nothing behind them yet. Plain HTML, CSS and JavaScript:
+no framework and no build step. Accounts run on Supabase (see [Accounts](#accounts)).
 
 ## View it locally
 
@@ -87,11 +88,47 @@ bold through weight rather than size.
   and iPad; opened from disk, the players' own volume is used, because Chrome mutes local files sent through the
   audio engine.
 
+## Accounts
+
+Accounts live in the Supabase project **Apporatory** (free plan, Singapore). The pages talk to it with the public
+publishable key in `js/account-config.js`; the service-role key stays on Supabase's servers.
+
+- **Teachers and Personal use** sign in with Google. Google sign-in needs a Google sign-in client first: see
+  `google-sign-in-setup.md` in the project's docs. Until then the button explains that it isn't switched on yet.
+  Sign-in only works from a served address (`python3 -m http.server 4500`), not from a file opened from disk.
+- **Sign up** asks "How will you use Apporatory?" (Personal use, Teacher or Student), then onboarding asks each path's
+  questions: a teacher's curriculum, grades and subjects; a learner's username, level, curriculum and first subject.
+- **Classes:** a teacher names a class, picks a grade, pastes up to 300 names and, if needed, a colour theme per
+  student. Every class gets a 6-character Class ID without look-alike characters, never reused. Every student gets a
+  school-safe username (adjective + animal or science word, checked against a blocklist) and an easy password (a
+  nature word and two digits from 2 to 9, with no I, l, 0, O, o or 1).
+- **Class page:** the Class ID, the roster sorted A–Z with every username and password (only that class's teacher can
+  read them), Copy, one-click Reset, New username, Remove, Add students and **Print login cards** (ten per A4 page,
+  dashed lines to cut along).
+- **Class students** log in with their card. Five wrong tries pause that username for five minutes, and lots of
+  wrong tries from one network pause it for a while; Reset lifts a pause straight away.
+
+```
+supabase/migrations/   the database: profiles, classes, rosters, word lists, the login guard and row-level security
+supabase/functions/    class-accounts (makes and removes student accounts) and student-login (card logins)
+supabase/config.toml   Edge Function settings for the Supabase CLI
+```
+
+Both Edge Functions check their callers themselves, so they are deployed with JWT verification off. To redeploy with
+the Supabase CLI: `supabase functions deploy class-accounts student-login --project-ref aflbwasnxwwitsojdffe`.
+
 ## Files
 
 ```
 index.html            the landing page
-coming-soon.html      where Start exploring, Log in and the footer links go for now
+login.html            Log in: Continue with Google, or a class login card
+signup.html           Sign up: "How will you use Apporatory?"
+onboarding.html       where Google sign-in lands: each path's quick questions
+teacher.html          Teacher home: my classes
+class-new.html        Create a class
+class.html            Class page: Class ID, roster, resets and printable login cards
+home.html             Student home, also for Personal use
+coming-soon.html      where Start exploring and the footer links go for now
 css/themes.css        the six themes and their clashing accents
 css/site.css          page styles, the shifting grid, panels, the explorers entrance and the click shockwave
 css/fonts.css         the two fonts
@@ -101,9 +138,14 @@ js/site.js            panels, theme switcher, pause and Reduce motion, the jobs 
 js/backgrounds.js     the EarthBound-style scenes, their previews and Shuffle
 js/morph.js           the square-dot symbol morph and its click burst
 js/sound.js           the Sound panel, the music pool and the synthesised pop and ambient chords
+js/chrome.js          the top bar, icons and background for the account pages (from coming-soon.html, without Sound)
+js/account-config.js  the Supabase address and public key
+js/account.js         shared account helpers: the Supabase client, Google sign-in, profiles and routing
+js/*.js               one script per account page (login, signup, onboarding, teacher, class-new, class, home)
+css/account.css       the account pages, the roster and the A4 login cards
 audio/                four music tracks and their licences (audio/LICENSE.txt)
 fonts/                Atkinson Hyperlegible Next (body) and Archivo (headings)
-vendor/               the scroll-craft engine, unmodified
+vendor/               the scroll-craft engine and supabase-js 2.119.2 (UMD build), both unmodified
 ```
 
 The line icons are drawn by hand and sit inline at the top of each page, so they show even when the page is opened
@@ -113,6 +155,8 @@ from disk.
 
 - Scroll engine: [scroll-craft](https://github.com/nateherkai/scroll-craft) by Nate Herk, MIT licence
   (`vendor/scrollcraft-LICENSE.txt`).
+- Accounts client: [supabase-js](https://github.com/supabase/supabase-js) by Supabase, MIT licence
+  (`vendor/supabase-LICENSE.txt`), kept in the repo so nothing loads from a CDN.
 - Body font: [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) by the Braille
   Institute, SIL Open Font License 1.1 (`fonts/OFL.txt`).
 - Heading font: [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, SIL Open Font License 1.1

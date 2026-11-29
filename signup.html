@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up · Apporatory</title>
+<meta name="description" content="Make an Apporatory account for personal learning, for teaching a class, or as a student.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap">
+    <header class="acct__head panel">
+      <p class="section-title">Sign up</p>
+      <h1 class="acct__title">How will you use Apporatory?</h1>
+      <p class="acct__lede">Pick one. You can explore every topic either way.</p>
+    </header>
+
+    <fieldset class="choices" data-choices>
+      <legend class="visually-hidden">How will you use Apporatory?</legend>
+      <label class="choice" style="--clash: var(--accent)">
+        <input type="radio" name="use" value="personal">
+        <span class="choice__art" aria-hidden="true"><svg class="icon"><use href="#i-learner"/></svg><i></i></span>
+        <span class="choice__name">Personal use</span>
+        <span class="choice__desc">Learning for yourself, from a curious kid with a parent's help to an adult brushing up.</span>
+      </label>
+      <label class="choice" style="--clash: var(--accent-2)">
+        <input type="radio" name="use" value="teacher">
+        <span class="choice__art" aria-hidden="true"><svg class="icon"><use href="#i-board"/></svg><i></i></span>
+        <span class="choice__name">Teacher</span>
+        <span class="choice__desc">Set up classes with a ready-made login for every student.</span>
+      </label>
+      <label class="choice" style="--clash: var(--accent-3)">
+        <input type="radio" name="use" value="student">
+        <span class="choice__art" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg><i></i></span>
+        <span class="choice__name">Student</span>
+        <span class="choice__desc">Learning at school, with or without a teacher on Apporatory.</span>
+      </label>
+    </fieldset>
+
+    <section class="panel next" data-next="personal" hidden aria-labelledby="next-personal">
+      <h2 class="acct__h2" id="next-personal">Personal use</h2>
+      <p class="acct__text">Continue with Google, then pick a username, a starting level and a first subject.</p>
+      <button type="button" class="button button--google" data-google="personal"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo"/></svg>Continue with Google</button>
+      <p class="acct__small">Under 13? Ask a parent or guardian to sign in with their Google account.</p>
+      <p class="note" data-google-note hidden></p>
+    </section>
+
+    <section class="panel next" data-next="teacher" hidden aria-labelledby="next-teacher" style="--clash: var(--accent-2)">
+      <h2 class="acct__h2" id="next-teacher">Teacher</h2>
+      <p class="acct__text">Continue with your Google (Gmail) account. Your first sign-in makes your teacher account, then you'll pick your curriculum and create your first class.</p>
+      <button type="button" class="button button--google" data-google="teacher"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo"/></svg>Continue with Google</button>
+      <p class="note" data-google-note hidden></p>
+    </section>
+
+    <section class="panel next" data-next="student" hidden aria-labelledby="next-student" style="--clash: var(--accent-3)">
+      <h2 class="acct__h2" id="next-student">Do you have a teacher?</h2>
+      <div class="yesno" role="group" aria-labelledby="next-student">
+        <button type="button" class="button button--secondary" data-teacher="yes" aria-pressed="false">Yes, I have a teacher</button>
+        <button type="button" class="button button--secondary" data-teacher="no" aria-pressed="false">No, just me</button>
+      </div>
+      <div class="next__more" data-teacher-yes hidden>
+        <p class="acct__text">No sign-up needed. Log in with the username and password on the login card from your teacher.</p>
+        <a class="button button--primary" href="login.html#card">Log in with my card<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="acct__small">No card yet? Ask your teacher for one.</p>
+      </div>
+      <div class="next__more" data-teacher-no hidden>
+        <p class="acct__text">Continue with Google, then pick a username, your grade and a first subject. If you get a teacher later, you can join their class with its Class ID and keep this account.</p>
+        <button type="button" class="button button--google" data-google="student"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo"/></svg>Continue with Google</button>
+        <p class="acct__small">Under 13? Ask a parent or guardian to sign in with their Google account.</p>
+        <p class="note" data-google-note hidden></p>
+      </div>
+    </section>
+
+    <p class="acct__foot panel">Already have an account? <a href="login.html">Log in</a>.</p>
+  </div>
+</main>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/signup.js"></script>
+</body>
+</html>
