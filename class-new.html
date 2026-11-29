@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create a class · Apporatory</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap acct__wrap--narrow">
+    <p class="crumbs"><a href="teacher.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>My classes</a></p>
+    <form class="panel form" data-new-class novalidate>
+      <p class="section-title" data-kicker>New class</p>
+      <h1 class="acct__title">Create a class</h1>
+      <div class="field">
+        <label class="field__label" for="class-name"><span class="step-no">1</span>Class name</label>
+        <p class="field__hint" id="class-name-hint">Anything you like: "G7-1", "Year 9 Science"…</p>
+        <input class="field__input" id="class-name" name="name" required maxlength="60" aria-describedby="class-name-hint" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="field__label" for="class-grade"><span class="step-no">2</span>Grade <span class="field__opt">Optional</span></label>
+        <p class="field__hint" id="class-grade-hint">Students start at this level.</p>
+        <select class="field__input" id="class-grade" name="grade" aria-describedby="class-grade-hint"></select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="class-names"><span class="step-no">3</span>Students</label>
+        <p class="field__hint" id="class-names-hint">One name per line, or paste a whole list. First names are enough, plus an initial for repeats ("David L"). Up to 300.</p>
+        <textarea class="field__input field__input--area" id="class-names" name="names" rows="8" aria-describedby="class-names-hint" spellcheck="false"></textarea>
+        <p class="field__count" data-count aria-live="polite">0 students</p>
+      </div>
+      <details class="themes-pick" data-themes-pick>
+        <summary><span class="step-no">4</span>Colour themes for students who need one <span class="field__opt">Optional</span></summary>
+        <p class="field__hint">For a student who is colourblind or has low vision, pick a theme next to their name. It becomes their starting theme and they can still change it.</p>
+        <ol class="theme-list" data-theme-list></ol>
+      </details>
+      <button type="submit" class="button button--primary" data-create>Create class and logins<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="note" data-note role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</main>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/roster-names.js"></script>
+<script src="js/class-new.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class · Apporatory</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a18'/%3E%3Cpath d='M13 6h6M14 6.5v7L8.5 23.5h15L18 13.5v-7' fill='none' stroke='%23ff8a5c' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<script src="js/boot.js"></script>
+<link rel="stylesheet" href="css/fonts.css" id="fonts-css">
+<script>if (location.protocol === 'file:') document.getElementById('fonts-css').href = 'css/fonts-inline.css';</script>
+<link rel="stylesheet" href="vendor/scrollcraft.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<script src="js/chrome.js"></script>
+
+<main id="main" class="acct">
+  <div class="sc-wrap acct__wrap acct__wrap--wide">
+    <p class="crumbs no-print"><a href="teacher.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>My classes</a></p>
+    <p class="note note--ok no-print" data-created hidden>Class created, and every student has a login. Print the login cards now, or any time from this page.</p>
+    <header class="panel class-head no-print" data-head hidden>
+      <div class="class-head__main">
+        <p class="section-title">Class</p>
+        <h1 class="acct__title" data-class-name></h1>
+        <p class="class-head__meta" data-class-meta></p>
+      </div>
+      <div class="class-id">
+        <span class="class-id__label">Class ID</span>
+        <span class="class-id__code" data-class-code></span>
+        <button type="button" class="tool" data-copy-code><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+      </div>
+      <p class="actions class-head__actions">
+        <button type="button" class="button button--primary" data-print><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print login cards</button>
+        <button type="button" class="button button--secondary" data-add-toggle aria-expanded="false" aria-controls="add-form"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add students</button>
+      </p>
+    </header>
+
+    <form class="panel form add-form no-print" id="add-form" data-add-form hidden novalidate>
+      <div class="field">
+        <label class="field__label" for="add-names">Add students</label>
+        <p class="field__hint" id="add-names-hint">One name per line. Each gets a username and password straight away.</p>
+        <textarea class="field__input field__input--area" id="add-names" name="names" rows="4" aria-describedby="add-names-hint" spellcheck="false"></textarea>
+      </div>
+      <button type="submit" class="button button--primary">Add and make logins</button>
+    </form>
+
+    <p class="note no-print" data-note role="status" aria-live="polite" hidden></p>
+
+    <section class="panel roster-panel no-print" data-roster-panel hidden aria-labelledby="roster-title">
+      <div class="roster-panel__top">
+        <h2 class="acct__h2" id="roster-title">Roster</h2>
+        <p class="roster-panel__hint">Passwords stay visible to you, and only you. <strong>Reset</strong> gives a student a new password and lifts any login pause.</p>
+      </div>
+      <div class="roster-scroll">
+        <table class="class-roster">
+          <thead><tr><th scope="col">#</th><th scope="col">Student</th><th scope="col">Username</th><th scope="col">Password</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody data-roster></tbody>
+        </table>
+      </div>
+      <p class="roster-panel__missing" data-missing hidden><button type="button" class="button button--secondary" data-make-missing>Make the missing logins</button></p>
+    </section>
+
+    <section class="cards" data-cards aria-label="Login cards"></section>
+  </div>
+</main>
+
+<script src="js/site.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/account-config.js"></script>
+<script src="js/account.js"></script>
+<script src="js/roster-names.js"></script>
+<script src="js/class.js"></script>
+</body>
+</html>
