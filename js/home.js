@@ -79,6 +79,11 @@
     });
   }
 
+  var region = await window.Regions.current(A);
+  A.$('[data-region-name]').textContent = window.Regions.regionName(region.choice.region) +
+    (region.source === 'class' ? ' (your class)' : '');
+  A.$('[data-region-summary]').textContent = window.Regions.summary(region.choice) + '.';
+
   var res = await A.sb.rpc('my_classes');
   if (!res.error && res.data && res.data.length) {
     A.$('[data-my-classes]').innerHTML = res.data.map(function (c) {

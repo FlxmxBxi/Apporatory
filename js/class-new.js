@@ -17,6 +17,9 @@
   form.elements.grade.innerHTML = '<option value="">No grade</option>' + A.LEVELS.map(function (l) {
     return '<option value="' + l[0] + '">' + A.esc(l[1]) + '</option>';
   }).join('');
+  var own = me.profile.region;
+  form.elements.region.innerHTML = window.Regions.options(
+    own && own !== 'custom' ? own : window.Regions.fromCurriculum(me.profile.curriculum) || window.Regions.guess(), false);
 
   function names() { return window.parseStudentNames(form.elements.names.value); }
 
@@ -58,7 +61,7 @@
     var button = A.$('[data-create]');
     A.busy(button, true, 'Creating the class\u2026');
     A.say(note, '');
-    var made = await A.sb.from('classes').insert({ name: name, grade: form.elements.grade.value || null }).select('id').single();
+    var made = await A.sb.from('classes').insert({ name: name, grade: form.elements.grade.value || null, region: form.elements.region.value }).select('id').single();
     if (made.error) { A.busy(button, false); A.say(note, A.friendlyError(made.error), 'error'); return; }
     var classId = made.data.id;
 

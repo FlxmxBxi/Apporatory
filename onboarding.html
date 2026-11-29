@@ -73,6 +73,7 @@
           <label class="pill"><input type="checkbox" name="subject" value="biology"><span>Biology</span></label>
         </div>
       </fieldset>
+      <div class="region-pick" data-region-teacher></div>
       <button type="submit" class="button button--primary">Next: create your first class<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="note" data-note role="status" aria-live="polite" hidden></p>
     </form>
@@ -106,8 +107,9 @@
           <label class="pill"><input type="radio" name="curriculum" value="other"><span>Other or not sure</span></label>
         </div>
       </fieldset>
+      <div class="region-pick" data-region-learner></div>
       <fieldset class="field">
-        <legend class="field__label"><span class="step-no" data-subject-no>4</span>Pick a first subject</legend>
+        <legend class="field__label"><span class="step-no" data-subject-no>5</span>Pick a first subject</legend>
         <div class="pills">
           <label class="pill pill--maths"><input type="radio" name="first_subject" value="maths" required><span><svg class="icon" aria-hidden="true"><use href="#i-sigma"/></svg>Maths</span></label>
           <label class="pill pill--physics"><input type="radio" name="first_subject" value="physics"><span><svg class="icon" aria-hidden="true"><use href="#i-atom"/></svg>Physics</span></label>
@@ -131,6 +133,7 @@
 <script src="js/account-config.js"></script>
 <script src="js/account.js"></script>
 <script src="js/username-check.js"></script>
+<script src="js/regions.js"></script>
 <script src="js/onboarding.js"></script>
 </body>
 </html>

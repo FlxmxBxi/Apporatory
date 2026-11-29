@@ -105,6 +105,13 @@ publishable key in `js/account-config.js`; the service-role key stays on Supabas
 - **Class page:** the Class ID, the roster sorted A–Z with every username and password (only that class's teacher can
   read them), Copy, one-click Reset, New username, Remove, Add students and **Print login cards** (ten per A4 page,
   dashed lines to cut along).
+- **Region and units:** every account picks a region during onboarding (20 regions, from Australia to the United
+  States, plus "Somewhere else", which is metric with US dollars) and can change it on **Settings** (`settings.html`).
+  The region sets length, weight, capacity, temperature and money for every question; **Custom** lets the learner pick
+  each of those five themselves. Teachers give each class a region (it starts as their own and can be changed on the
+  class page); class students follow it until they pick their own. Visitors without an account get a guess from the
+  browser's language and can change it on the same page, saved on the device. `js/regions.js` holds the lists and
+  formats money and measurements for questions.
 - **Class students** log in with their card. Five wrong tries pause that username for five minutes, and lots of
   wrong tries from one network pause it for a while; Reset lifts a pause straight away.
 
@@ -128,6 +135,7 @@ teacher.html          Teacher home: my classes
 class-new.html        Create a class
 class.html            Class page: Class ID, roster, resets and printable login cards
 home.html             Student home, also for Personal use
+settings.html         Settings: region and units, for accounts and visitors
 privacy.html          the privacy policy, linked from every page's footer
 terms.html            the terms of service, linked next to Privacy in every footer
 about.html            About: what Apporatory is, who it's for and why
@@ -145,8 +153,9 @@ js/chrome.js          the top bar, icons and background for the account pages (f
 js/account-config.js  the Supabase address and public key
 js/account.js         shared account helpers: the Supabase client, Google sign-in, profiles and routing
 js/username-check.js  live username feedback, using the database's username_problem() rules
+js/regions.js         regions, units and money: the region picker and the formatting questions use
 js/account-bar.js     on the home, About, Privacy, Terms and Coming soon pages: loads the account scripts only for signed-in visitors
-js/*.js               one script per account page (login, signup, onboarding, teacher, class-new, class, home)
+js/*.js               one script per account page (login, signup, onboarding, teacher, class-new, class, home, settings)
 css/account.css       the account pages, the roster and the A4 login cards
 audio/                four music tracks and their licences (audio/LICENSE.txt)
 fonts/                Atkinson Hyperlegible Next (body) and Archivo (headings)
